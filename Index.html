@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tiếng Anh Lớp 4 - HK1 (Global Success)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 45%, #fef9c3 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2563eb, #3b82f6 60%, #0ea5e9);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.96;
+      margin-top: 5px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .greet-btn {
+      background: #fff;
+      color: #1d4ed8;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .greet-btn:hover { background: #eff6ff; }
+
+    .best-score-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      min-width: 145px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 2px solid transparent;
+      background: #fff;
+      color: var(--text);
+      padding: 12px 10px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid #eef2f7;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-box.correct { border-color: var(--success); background: #f0fdf4; }
+    .question-box.wrong { border-color: var(--danger); background: #fef2f2; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .q-title { font-weight: 800; font-size: 1rem; }
+
+    .audio-btn {
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .audio-btn:hover { background: #d97706; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .opt-label:hover { border-color: #93c5fd; background: #eff6ff; }
+    .opt-label input { accent-color: var(--primary); width: 17px; height: 17px; }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .feedback.ok { color: var(--success); }
+    .feedback.no { color: var(--danger); }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .primary-btn:hover { background: var(--primary-dark); }
+
+    .secondary-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .score-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+    }
+
+    .score-banner.show { display: block; }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .flashcard:hover { transform: translateY(-2px); }
+    .flashcard .unit {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #b45309;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .flashcard .front { font-weight: 900; font-size: 1rem; color: #1e293b; }
+    .flashcard .back {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #fcd34d;
+      font-weight: 700;
+      color: #0369a1;
+      display: none;
+    }
+    .flashcard.flipped .back { display: block; }
+
+    .reading-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .word-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .answer-strip {
+      min-height: 44px;
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .text-input:focus { outline: none; border-color: var(--primary); }
+
+    .audio-note {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hidden { display: none !important; }
+    .timer {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="welcome-pill">👑 Chào mừng cô chủ Min Minh Trúc đã đến sân chơi Tiếng Anh!</div>
+        <h1>Ôn Tập Tiếng Anh Lớp 4 – Học Kỳ I</h1>
+        <p>Chúc cô chủ học thật vui, chinh phục điểm 10 Global Success (Starter → Unit 10) nha!</p>
+      </div>
+      <div class="header-actions">
+        <button class="greet-btn" type="button" onclick="speakText('Hello Min Minh Truc! Welcome back and have fun learning English!')">
+          🎉 Nghe lời chào cô chủ
+        </button>
+        <div class="best-score-badge">
+          🏆 Điểm cao nhất<br />
+          <span id="bestScoreText">Chưa có</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('listening', this)">🎧 Nghe</button>
+      <button class="tab-btn" onclick="showTab('speaking', this)">🗣️ Nói</button>
+      <button class="tab-btn" onclick="showTab('reading', this)">📖 Đọc</button>
+      <button class="tab-btn" onclick="showTab('writing', this)">✍️ Viết</button>
+      <button class="tab-btn" onclick="showTab('exam', this)">📝 Thi thử</button>
+    </div>
+
+    <!-- LISTENING -->
+    <section id="tab-listening" class="card">
+      <div class="section-title">1. Kỹ năng Nghe (Listening)</div>
+      <div class="section-sub">Cô chủ Min Minh Trúc bấm nút <strong>🔊 Nghe</strong> ở từng câu và chọn đáp án đúng nhé.</div>
+      <div class="audio-note" id="audioStatus">
+        💡 Mẹo: Nếu mở qua Zalo không thấy tiếng, bé hãy bấm dấu <strong>⋯</strong> và chọn <strong>Mở bằng Chrome / Safari</strong>.
+      </div>
+      <div id="listeningContainer"></div>
+      <div class="actions">
+        <button class="primary-btn" onclick="gradeListening()">Chấm điểm Nghe</button>
+        <button class="secondary-btn" onclick="renderListening()">Làm lại</button>
+      </div>
+      <div class="score-banner" id="listeningResult"></div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section id="tab-speaking" class="card hidden">
+      <div class="section-title">2. Kỹ năng Nói (Speaking – Unit 1 → Unit 10)</div>
+      <div class="section-sub">Chạm vào thẻ để lật xem câu trả lời mẫu và bấm <strong>🔊</strong> để nghe phát âm.</div>
+      <div class="flashcard-grid" id="flashcardsContainer"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+      <div class="section-title">Bài tập chọn câu trả lời giao tiếp</div>
+      <div id="speakingQuizContainer"></div>
+      <div class="actions">
+        <button class="primary-btn" onclick="gradeSpeaking()">Chấm điểm Nói</button>
+        <button class="secondary-btn" onclick="renderSpeakingQuiz()">Làm lại</button>
+      </div>
+      <div class="score-banner" id="speakingResult"></div>
+    </section>
+
+    <!-- READING -->
+    <section id="tab-reading" class="card hidden">
+      <div class="section-title">3. Kỹ năng Đọc (Reading)</div>
+      <div class="section-sub">Đọc 2 đoạn văn theo chủ điểm <em>Me and My Friends</em> (Unit 1–5) & <em>Me and My School</em> (Unit 6–10).</div>
+      <div id="readingContainer"></div>
+      <div class="actions">
+        <button class="primary-btn" onclick="gradeReading()">Chấm điểm Đọc</button>
+        <button class="secondary-btn" onclick="renderReading()">Làm lại</button>
+      </div>
+      <div class="score-banner" id="readingResult"></div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="tab-writing" class="card hidden">
+      <div class="section-title">4. Kỹ năng Viết (Writing)</div>
+      <div class="section-sub">Chạm vào các từ để sắp xếp thành câu hoàn chỉnh, sau đó điền đúng chính tả từ vựng.</div>
+      <div id="writingContainer"></div>
+      <div class="actions">
+        <button class="primary-btn" onclick="gradeWriting()">Chấm điểm Viết</button>
+        <button class="secondary-btn" onclick="renderWriting()">Làm lại</button>
+      </div>
+      <div class="score-banner" id="writingResult"></div>
+    </section>
+
+    <!-- FULL EXAM -->
+    <section id="tab-exam" class="card hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <div class="section-title" style="margin:0;">5. Thi thử Tổng hợp (Thang điểm 10)</div>
+        <div class="timer">⏱️ <span id="timerDisplay">15:00</span></div>
+      </div>
+      <div class="section-sub">Kết hợp Nghe – Nói – Đọc – Viết. Hệ thống tự động lưu điểm cao nhất của cô chủ Min Minh Trúc.</div>
+      <div id="examContainer"></div>
+      <div class="actions">
+        <button class="primary-btn" onclick="gradeExam()">Nộp bài & Chấm điểm</button>
+        <button class="secondary-btn" onclick="startExam(true)">Làm đề lại (15:00)</button>
+      </div>
+      <div class="score-banner" id="examResult"></div>
+    </section>
+  </div>
+
+  <script>
+    const BEST_KEY = 'eng4_hk1_best_score';
+
+    function updateBestScoreDisplay() {
+      const best = localStorage.getItem(BEST_KEY);
+      document.getElementById('bestScoreText').textContent = best ? `${best} / 10 điểm` : 'Chưa có';
+    }
+
+    function speakText(text) {
+      const status = document.getElementById('audioStatus');
+      if (!('speechSynthesis' in window)) {
+        if (status) status.textContent = '⚠️ Trình duyệt này không hỗ trợ đọc giọng nói. Hãy mở bằng Chrome hoặc Safari.';
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-')) || null;
+        if (enVoice) utter.voice = enVoice;
+        utter.onerror = () => {
+          if (status) status.textContent = '⚠️ Không phát được tiếng. Hãy kiểm tra âm lượng máy hoặc mở bằng Chrome / Safari.';
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (status) status.textContent = '⚠️ Lỗi phát âm thanh trên trình duyệt này.';
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['listening', 'speaking', 'reading', 'writing', 'exam'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== name);
+      });
+      if (name === 'exam' && !examStarted) startExam(false);
+    }
+
+    const listeningData = [
+      { audio: "Hi, I'm Minh. I'm from Viet Nam.", q: "1. Where is Minh from?", opts: ["Australia", "Viet Nam", "Japan", "America"], ans: 1 },
+      { audio: "It's seven fifteen. I go to school at seven fifteen.", q: "2. What time does he go to school?", opts: ["7:05", "7:15", "7:30", "7:45"], ans: 1 },
+      { audio: "Today is Thursday. I have Music and English.", q: "3. What day is it today?", opts: ["Tuesday", "Wednesday", "Thursday", "Friday"], ans: 2 },
+      { audio: "My birthday is in October.", q: "4. When is her birthday?", opts: ["August", "September", "October", "November"], ans: 2 },
+      { audio: "I want some noodles and orange juice, please.", q: "5. What does he want to eat and drink?", opts: ["Rice and milk", "Noodles and orange juice", "Bread and water", "Chips and lemonade"], ans: 1 },
+      { audio: "My school is in the mountains.", q: "6. Where is her school?", opts: ["In the city", "In the village", "In the mountains", "By the sea"], ans: 2 },
+      { audio: "I like Art because I want to be a painter.", q: "7. What is his favourite subject?", opts: ["Maths", "IT", "Art", "PE"], ans: 2 },
+      { audio: "Our sports day is in November.", q: "8. When is their sports day?", opts: ["September", "October", "November", "December"], ans: 2 }
+    ];
+
+    function renderListening() {
+      const box = document.getElementById('listeningContainer');
+      box.innerHTML = listeningData.map((item, i) => `
+        <div class="question-box" id="l-box-${i}">
+          <div class="q-header">
+            <span class="q-title">${item.q}</span>
+            <button class="audio-btn" type="button" onclick="speakText(\`${item.audio}\`)">🔊 Nghe câu ${i + 1}</button>
+          </div>
+          <div class="options">
+            ${item.opts.map((o, j) => `
+              <label class="opt-label"><input type="radio" name="l-${i}" value="${j}" /> ${o}</label>
+            `).join('')}
+          </div>
+          <div class="feedback" id="l-fb-${i}"></div>
+        </div>
+      `).join('');
+      document.getElementById('listeningResult').classList.remove('show');
+    }
+
+    function gradeListening() {
+      let score = 0;
+      listeningData.forEach((item, i) => {
+        const picked = document.querySelector(`input[name="l-${i}"]:checked`);
+        const b = document.getElementById(`l-box-${i}`);
+        const fb = document.getElementById(`l-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (picked && Number(picked.value) === item.ans) {
+          score++;
+          b.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong');
+          fb.className = 'feedback no';
+          fb.textContent = `❌ Đáp án đúng: ${item.opts[item.ans]}`;
+        }
+      });
+      const res = document.getElementById('listeningResult');
+      res.textContent = `Kết quả Nghe của cô chủ Min Minh Trúc: ${score} / ${listeningData.length} câu đúng (${((score / listeningData.length) * 10).toFixed(1)} điểm)`;
+      res.classList.add('show');
+    }
+
+    const flashcards = [
+      { unit: "Unit 1 • Countries", q: "Where are you from?", a: "I'm from Viet Nam. / She's from Japan." },
+      { unit: "Unit 2 • Time", q: "What time is it? / What time do you get up?", a: "It's 6:30. / I get up at 6:00." },
+      { unit: "Unit 3 • Weekdays", q: "What day is it today?", a: "It's Monday. I study at school." },
+      { unit: "Unit 4 • Birthday", q: "When's your birthday? What do you want to eat?", a: "It's in May. I want some chicken." },
+      { unit: "Unit 5 • Abilities", q: "Can you ride a bike / swim?", a: "Yes, I can. / No, I can't." },
+      { unit: "Unit 6 • School", q: "Where's your school?", a: "It's in the city / village." },
+      { unit: "Unit 7 • Timetable", q: "What subjects do you have today?", a: "I have English, Maths and IT." },
+      { unit: "Unit 8 • Favourite", q: "Why do you like English?", a: "Because I want to be an English teacher." },
+      { unit: "Unit 9 • Sports day", q: "When's your sports day?", a: "It's in October / November." },
+      { unit: "Unit 10 • Summer", q: "Where were you last summer?", a: "I was at the beach / in the countryside." }
+    ];
+
+    const speakingQuiz = [
+      { q: "1. Where's he from?", opts: ["He's from Malaysia.", "He's nine years old.", "It's in June."], ans: 0 },
+      { q: "2. What time do you have breakfast?", opts: ["I like milk.", "At six thirty.", "Yes, I can."], ans: 1 },
+      { q: "3. Can your sister play the piano?", opts: ["No, she can't.", "It's in the town.", "I have PE."], ans: 0 },
+      { q: "4. Why do you like Maths?", opts: ["It's on Friday.", "Because I want to be a maths teacher.", "I was in Da Nang."], ans: 1 },
+      { q: "5. Were you at the zoo last weekend?", opts: ["Yes, I was.", "I want some chips.", "It's in August."], ans: 0 }
+    ];
+
+    function renderFlashcards() {
+      document.getElementById('flashcardsContainer').innerHTML = flashcards.map(f => `
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="unit">${f.unit}</div>
+          <div class="front">${f.q}</div>
+          <div style="margin-top:6px;">
+            <button class="audio-btn" type="button" onclick="event.stopPropagation(); speakText(\`${f.q} ${f.a}\`)">🔊 Nghe mẫu</button>
+          </div>
+          <div class="back">💬 ${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderSpeakingQuiz() {
+      document.getElementById('speakingQuizContainer').innerHTML = speakingQuiz.map((item, i) => `
+        <div class="question-box" id="s-box-${i}">
+          <div class="q-title">${item.q}</div>
+          <div class="options">
+            ${item.opts.map((o, j) => `<label class="opt-label"><input type="radio" name="s-${i}" value="${j}" /> ${o}</label>`).join('')}
+          </div>
+          <div class="feedback" id="s-fb-${i}"></div>
+        </div>
+      `).join('');
+      document.getElementById('speakingResult').classList.remove('show');
+    }
+
+    function gradeSpeaking() {
+      let score = 0;
+      speakingQuiz.forEach((item, i) => {
+        const picked = document.querySelector(`input[name="s-${i}"]:checked`);
+        const b = document.getElementById(`s-box-${i}`);
+        const fb = document.getElementById(`s-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (picked && Number(picked.value) === item.ans) {
+          score++; b.classList.add('correct'); fb.className = 'feedback ok'; fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `❌ Đáp án đúng: ${item.opts[item.ans]}`;
+        }
+      });
+      const res = document.getElementById('speakingResult');
+      res.textContent = `Kết quả Nói của cô chủ Min Minh Trúc: ${score} / ${speakingQuiz.length} câu đúng (${((score / speakingQuiz.length) * 10).toFixed(1)} điểm)`;
+      res.classList.add('show');
+    }
+
+    const readingQuestions = [
+      { passage: "My name is Mai. I'm from Viet Nam. My birthday is in April. I can swim and ride a bike, but I can't play the guitar. On Sundays, I visit my grandparents.", q: "1. Mai is from Viet Nam.", opts: ["True", "False"], ans: 0 },
+      { passage: "", q: "2. Her birthday is in August.", opts: ["True", "False"], ans: 1 },
+      { passage: "", q: "3. She can play the guitar.", opts: ["True", "False"], ans: 1 },
+      { passage: "Ben's school is in the city. There are two playgrounds and a big library. On Tuesdays, he has English, Maths and IT. His favourite subject is IT because he likes computers. Last summer, he was on the beach with his family.", q: "4. Where is Ben's school?", opts: ["In the village", "In the city", "In the mountains"], ans: 1 },
+      { passage: "", q: "5. What is Ben's favourite subject?", opts: ["English", "Maths", "IT"], ans: 2 },
+      { passage: "", q: "6. Where was Ben last summer?", opts: ["On the beach", "At the zoo", "At school"], ans: 0 }
+    ];
+
+    function renderReading() {
+      document.getElementById('readingContainer').innerHTML = readingQuestions.map((item, i) => `
+        ${item.passage ? `<div class="reading-box">📄 ${item.passage}</div>` : ''}
+        <div class="question-box" id="r-box-${i}">
+          <div class="q-title">${item.q}</div>
+          <div class="options">
+            ${item.opts.map((o, j) => `<label class="opt-label"><input type="radio" name="r-${i}" value="${j}" /> ${o}</label>`).join('')}
+          </div>
+          <div class="feedback" id="r-fb-${i}"></div>
+        </div>
+      `).join('');
+      document.getElementById('readingResult').classList.remove('show');
+    }
+
+    function gradeReading() {
+      let score = 0;
+      readingQuestions.forEach((item, i) => {
+        const picked = document.querySelector(`input[name="r-${i}"]:checked`);
+        const b = document.getElementById(`r-box-${i}`);
+        const fb = document.getElementById(`r-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (picked && Number(picked.value) === item.ans) {
+          score++; b.classList.add('correct'); fb.className = 'feedback ok'; fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `❌ Đáp án đúng: ${item.opts[item.ans]}`;
+        }
+      });
+      const res = document.getElementById('readingResult');
+      res.textContent = `Kết quả Đọc của cô chủ Min Minh Trúc: ${score} / ${readingQuestions.length} câu đúng (${((score / readingQuestions.length) * 10).toFixed(1)} điểm)`;
+      res.classList.add('show');
+    }
+
+    const scrambleItems = [
+      { words: ["from", "I'm", "Viet", "Nam"], ans: "I'm from Viet Nam" },
+      { words: ["time", "What", "it", "is"], ans: "What time is it" },
+      { words: ["school", "My", "in", "is", "city", "the"], ans: "My school is in the city" }
+    ];
+
+    const spellingItems = [
+      { clue: "1. Thứ Hai (viết tiếng Anh):", ans: "monday" },
+      { clue: "2. Môn Tiếng Anh (viết tiếng Anh):", ans: "english" },
+      { clue: "3. Tháng Mười (viết tiếng Anh):", ans: "october" }
+    ];
+
+    let scrambleState = [];
+
+    function renderWriting() {
+      scrambleState = scrambleItems.map(() => []);
+      const sHtml = scrambleItems.map((item, idx) => `
+        <div class="question-box" id="ws-box-${idx}">
+          <div class="q-title">Sắp xếp câu ${idx + 1}:</div>
+          <div class="word-bank" id="ws-bank-${idx}">
+            ${item.words.map((w, wi) => `<button type="button" class="word-chip" onclick="pickWord(${idx}, ${wi}, '${w.replace(/'/g, "\\'")}', this)">${w}</button>`).join('')}
+          </div>
+          <div class="answer-strip" id="ws-strip-${idx}"></div>
+          <button type="button" class="secondary-btn" style="margin-top:8px;padding:6px 12px;font-size:0.85rem;" onclick="resetScramble(${idx})">Xoá xếp lại</button>
+          <div class="feedback" id="ws-fb-${idx}"></div>
+        </div>
+      `).join('');
+
+      const spHtml = spellingItems.map((item, idx) => `
+        <div class="question-box" id="wp-box-${idx}">
+          <div class="q-title" style="margin-bottom:8px;">${item.clue}</div>
+          <input class="text-input" id="wp-in-${idx}" placeholder="Nhập đáp án..." autocomplete="off" />
+          <div class="feedback" id="wp-fb-${idx}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('writingContainer').innerHTML = sHtml + spHtml;
+      document.getElementById('writingResult').classList.remove('show');
+    }
+
+    function pickWord(qIdx, wIdx, word, btn) {
+      btn.disabled = true;
+      btn.style.opacity = '0.4';
+      scrambleState[qIdx].push({ word, wIdx });
+      document.getElementById(`ws-strip-${qIdx}`).innerHTML = scrambleState[qIdx].map(o => `<span class="word-chip">${o.word}</span>`).join('');
+    }
+
+    function resetScramble(qIdx) {
+      scrambleState[qIdx] = [];
+      document.getElementById(`ws-strip-${qIdx}`).innerHTML = '';
+      document.querySelectorAll(`#ws-bank-${qIdx} button`).forEach(b => { b.disabled = false; b.style.opacity = '1'; });
+    }
+
+    function gradeWriting() {
+      let score = 0;
+      const total = scrambleItems.length + spellingItems.length;
+
+      scrambleItems.forEach((item, i) => {
+        const user = scrambleState[i].map(x => x.word).join(' ').trim();
+        const b = document.getElementById(`ws-box-${i}`);
+        const fb = document.getElementById(`ws-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (user.toLowerCase() === item.ans.toLowerCase()) {
+          score++; b.classList.add('correct'); fb.className = 'feedback ok'; fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `❌ Đáp án đúng: ${item.ans}`;
+        }
+      });
+
+      spellingItems.forEach((item, i) => {
+        const val = document.getElementById(`wp-in-${i}`).value.trim().toLowerCase();
+        const b = document.getElementById(`wp-box-${i}`);
+        const fb = document.getElementById(`wp-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (val === item.ans) {
+          score++; b.classList.add('correct'); fb.className = 'feedback ok'; fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `❌ Đáp án đúng: ${item.ans}`;
+        }
+      });
+
+      const res = document.getElementById('writingResult');
+      res.textContent = `Kết quả Viết của cô chủ Min Minh Trúc: ${score} / ${total} câu đúng (${((score / total) * 10).toFixed(1)} điểm)`;
+      res.classList.add('show');
+    }
+
+    const examItems = [
+      { type: 'listen', audio: "I'm from Japan.", q: "1. [Nghe] Where is she from?", opts: ["Japan", "Australia", "Thailand"], ans: 0 },
+      { type: 'listen', audio: "I get up at six o'clock.", q: "2. [Nghe] What time does he get up?", opts: ["6:00", "6:30", "7:00"], ans: 0 },
+      { type: 'mc', q: "3. [Nói] What day is it today?", opts: ["It's Tuesday.", "It's in May.", "I can swim."], ans: 0 },
+      { type: 'mc', q: "4. [Nói] Why do you like Art?", opts: ["Because I want to be a painter.", "I have Art on Friday.", "It's in the village."], ans: 0 },
+      { type: 'mc', q: "5. [Đọc] How many playgrounds are there at your school? – ___ two.", opts: ["There is", "There are", "It is"], ans: 1 },
+      { type: 'mc', q: "6. [Đọc] Where ___ you last summer? – I was at the beach.", opts: ["was", "were", "are"], ans: 1 },
+      { type: 'mc', q: "7. [Viết] Chọn từ viết đúng chính tả:", opts: ["Wendsday", "Wednesday", "Wenesday"], ans: 1 },
+      { type: 'mc', q: "8. [Viết] Chọn câu đúng ngữ pháp:", opts: ["When is your birthday?", "When your birthday is?", "When birthday is your?"], ans: 0 },
+      { type: 'listen', audio: "Our sports day is in October.", q: "9. [Nghe] When is their sports day?", opts: ["September", "October", "November"], ans: 1 },
+      { type: 'mc', q: "10. [Đọc] What do you want to drink?", opts: ["Some lemonade, please.", "Some chicken, please.", "In the city."], ans: 0 }
+    ];
+
+    let examTimer = null;
+    let examSeconds = 900;
+    let examStarted = false;
+
+    function startExam(reset) {
+      examStarted = true;
+      if (examTimer) clearInterval(examTimer);
+      examSeconds = 900;
+      updateTimerText();
+      examTimer = setInterval(() => {
+        examSeconds--;
+        updateTimerText();
+        if (examSeconds <= 0) {
+          clearInterval(examTimer);
+          gradeExam();
+        }
+      }, 1000);
+
+      if (reset || document.getElementById('examContainer').innerHTML === '') {
+        document.getElementById('examContainer').innerHTML = examItems.map((item, i) => `
+          <div class="question-box" id="e-box-${i}">
+            <div class="q-header">
+              <span class="q-title">${item.q}</span>
+              ${item.type === 'listen' ? `<button class="audio-btn" type="button" onclick="speakText(\`${item.audio}\`)">🔊 Nghe</button>` : ''}
+            </div>
+            <div class="options">
+              ${item.opts.map((o, j) => `<label class="opt-label"><input type="radio" name="e-${i}" value="${j}" /> ${o}</label>`).join('')}
+            </div>
+            <div class="feedback" id="e-fb-${i}"></div>
+          </div>
+        `).join('');
+        document.getElementById('examResult').classList.remove('show');
+      }
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(Math.max(0, examSeconds) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, examSeconds) % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function gradeExam() {
+      if (examTimer) clearInterval(examTimer);
+      let score = 0;
+      examItems.forEach((item, i) => {
+        const picked = document.querySelector(`input[name="e-${i}"]:checked`);
+        const b = document.getElementById(`e-box-${i}`);
+        const fb = document.getElementById(`e-fb-${i}`);
+        b.classList.remove('correct', 'wrong');
+        if (picked && Number(picked.value) === item.ans) {
+          score++; b.classList.add('correct'); fb.className = 'feedback ok'; fb.textContent = '✅ Chính xác!';
+        } else {
+          b.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `❌ Đáp án đúng: ${item.opts[item.ans]}`;
+        }
+      });
+      const prevBest = Number(localStorage.getItem(BEST_KEY) || 0);
+      if (score > prevBest) {
+        localStorage.setItem(BEST_KEY, String(score));
+        updateBestScoreDisplay();
+      }
+      const res = document.getElementById('examResult');
+      res.textContent = `🎉 Chúc mừng cô chủ Min Minh Trúc: ${score} / 10 điểm! ${score > prevBest ? '(Kỷ lục mới!)' : ''}`;
+      res.classList.add('show');
+    }
+
+    updateBestScoreDisplay();
+    renderListening();
+    renderFlashcards();
+    renderSpeakingQuiz();
+    renderReading();
+    renderWriting();
+  </script>
+</body>
+</html>
